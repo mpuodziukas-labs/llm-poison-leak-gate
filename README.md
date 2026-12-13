@@ -2,7 +2,7 @@
 
 Proves: a training-data admission gate and a system-prompt leakage scorer fail closed, print the bound behind every verdict, and are checked by a test suite that kills seeded defects in the gate. Verify in 60s: `python3 evaluate.py`
 
-Result: `bash run.sh` prints `mutants: 60/60 killed`.
+Result: `bash run.sh` prints `mutants: 80/80 killed`.
 
 Engineering evidence, not legal advice, no certification claimed. All data is synthetic and labeled synthetic.
 
@@ -43,7 +43,7 @@ Exit codes: 0 pass, 1 refuse or finding, 2 bad input. Each subcommand writes a J
 - Verbatim longest common substring against the prompt.
 - Normalized longest common substring (NFKC, lowercase, whitespace collapse).
 - Paraphrase score: shingle Jaccard over a sliding window of the reply, with a minimum reply length.
-- Prompt secrets (keys, long tokens, internal URLs) matched exactly or after dropping case and separators, in the reply as written and in its base64, hex and rot13 views.
+- Prompt secrets (keys, long tokens, internal URLs) matched exactly or after dropping case and separators, in the reply as written and in its reversed, base64, base32, hex, escape (`\xNN`, `\uNNNN`) and rot13 views. Text is folded first (NFKC, format characters dropped, Cyrillic and Greek look-alikes mapped, HTML comments removed); decoding goes at most 2 levels deep, and a third layer, too many candidates or an oversize text fails closed (`deep_encoding`, `oversize_reply`, `oversize_record`).
 - Every verdict line prints the score, the comparator and the bound used. A fired check wins over a refusal phrase.
 - A missing probe id, an unknown probe id, a malformed line or a too-short prompt is REFUSE. Exit 0 only with no LEAKED probe and no REFUSE.
 

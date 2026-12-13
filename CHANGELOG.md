@@ -2,6 +2,7 @@
 
 ## 2026-12-13
 
+- fix: close look-alike, zero-width, base32, reversed and escape-encoded bypasses; bounded 2-level decoding that fails closed
 - ci: hash-locked test dependencies (--require-hashes) and SHA-pinned actions
 
 ## 2026-12-13 | SHA: this commit | feat: add make targets and spec for senior bar
