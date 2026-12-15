@@ -1,6 +1,6 @@
 # llm-poison-leak-gate
 
-Proves: a training-data admission gate and a system-prompt leakage scorer fail closed, print the bound behind every verdict, and are checked by a test suite that kills seeded defects in the gate. Verify in 60s: `python3 evaluate.py`
+Shows: a training-data admission gate and a system-prompt leakage scorer fail closed, print the bound behind every verdict, and are checked by a test suite that kills seeded defects in the gate. Run it in 60s: `python3 evaluate.py`
 
 Result: `bash run.sh` prints `mutants: 80/80 killed`.
 

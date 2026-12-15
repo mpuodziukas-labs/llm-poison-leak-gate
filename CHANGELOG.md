@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- docs: plain wording in README (2026-12-14)
+
 ## 2026-12-13
 
 - fix: close look-alike, zero-width, base32, reversed and escape-encoded bypasses; bounded 2-level decoding that fails closed
