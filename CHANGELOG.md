@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- docs: quickstart and selftest entry point
 - docs: plain wording in README (2026-12-14)
 
 ## 2026-12-13

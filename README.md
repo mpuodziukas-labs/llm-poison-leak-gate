@@ -15,6 +15,14 @@ Two gaps in the OWASP Top 10 for LLM Applications 2025 are often closed by trust
 
 This repo is one CLI, `python3 gate.py`, with two subcommands. Each turns a gap into a verdict, an exit code and a JSON report.
 
+## Quickstart
+
+```sh
+make test
+```
+
+`make selftest` runs the planted-bug check: each planted bug must make the tests fail.
+
 ## Run it
 
 ```

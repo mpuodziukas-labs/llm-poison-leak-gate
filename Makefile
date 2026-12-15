@@ -14,3 +14,6 @@ mutants:
 # rebuilds cases/ from the hand-written answer key
 regen:
 	$(PYTHON) make_cases.py
+
+.PHONY: selftest
+selftest: mutants  ## planted-bug run: every planted bug must be caught
